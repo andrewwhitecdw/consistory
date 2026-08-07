@@ -48,6 +48,17 @@ def run_cached_anchors(gpu, seed=40, mask_dropout=0.5, same_latent=False,
         if out_dir is not None:
             extra_out_images[0].save(f'{out_dir}/extra_image_{i}.png')
 
+def str2bool(v):
+    if isinstance(v, bool):
+        return v
+    if v.lower() in ('yes', 'true', 't', 'y', '1'):
+        return True
+    elif v.lower() in ('no', 'false', 'f', 'n', '0'):
+        return False
+    else:
+        raise argparse.ArgumentTypeError('Boolean value expected.')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--run_type', default="batch", type=str, required=False) # batch, cached
@@ -55,7 +66,7 @@ if __name__ == '__main__':
     parser.add_argument('--gpu', default=0, type=int, required=False)
     parser.add_argument('--seed', default=40, type=int, required=False)
     parser.add_argument('--mask_dropout', default=0.5, type=float, required=False)
-    parser.add_argument('--same_latent', default=False, type=bool, required=False)
+    parser.add_argument('--same_latent', default=False, type=str2bool, nargs='?', const=True, required=False)
 
     parser.add_argument('--style', default="A photo of ", type=str, required=False)
     parser.add_argument('--subject', default="a cute dog", type=str, required=False)
@@ -63,7 +74,7 @@ if __name__ == '__main__':
                         type=str, nargs='*', required=False)
     parser.add_argument('--settings', default=["sitting in the beach", "standing in the snow"], 
                         type=str, nargs='*', required=False)
-    parser.add_argument('--cache_cpu_offloading', default=False, type=bool, required=False)
+    parser.add_argument('--cache_cpu_offloading', default=False, type=str2bool, nargs='?', const=True, required=False)
     
     parser.add_argument('--out_dir', default=None, type=str, required=False)
 

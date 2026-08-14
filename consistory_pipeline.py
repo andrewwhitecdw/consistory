@@ -86,7 +86,7 @@ class ConsistoryExtendAttnSDXLPipeline(
         attention_store_kwargs: Optional[Dict] = None,
         extended_attn_kwargs: Optional[Dict] = None,
         share_queries: bool = False,
-        query_store_kwargs: Optional[Dict] = {},
+        query_store_kwargs: Optional[Dict] = None,
         feature_injector: Optional[FeatureInjector] = None,
         anchors_cache: Optional[AnchorCache] = None,
 
@@ -324,6 +324,9 @@ class ConsistoryExtendAttnSDXLPipeline(
 
         # 6. Prepare extra step kwargs. TODO: Logic should ideally just be moved out of the pipeline
         extra_step_kwargs = self.prepare_extra_step_kwargs(generator, eta)
+
+        if query_store_kwargs is None:
+            query_store_kwargs = {}
 
         if share_queries:
             query_store = QueryStore(**query_store_kwargs)

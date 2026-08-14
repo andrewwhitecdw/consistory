@@ -49,6 +49,10 @@ def create_token_indices(prompts, batch_size, concept_token, tokenizer):
         batch_loc, token_loc = torch.where(tokens == token_id)
         token_indices[i, batch_loc] = token_loc
 
+    missing = [concept_token[i] for i, idx in enumerate(token_indices) if (idx == -1).any()]
+    if missing:
+        raise ValueError(f'Concept token(s) {missing} not found in all prompts')
+
     return token_indices
 
 def create_latents(story_pipeline, seed, batch_size, same_latent, device, float_type):
